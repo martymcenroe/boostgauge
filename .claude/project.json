@@ -1,7 +1,7 @@
 {
   "variables": {
     "PROJECT_ROOT": "/home/mcwiz/Projects/boostgauge",
-    "PROJECT_ROOT_WINDOWS": "/home/mcwiz/Projects/boostgauge",
+    "PROJECT_ROOT_WINDOWS": "\\\\wsl.localhost\\Ubuntu\\home\\mcwiz\\Projects\\boostgauge",
     "PROJECT_NAME": "boostgauge",
     "GITHUB_REPO": "martymcenroe/boostgauge",
     "TOOLS_DIR": "/home/mcwiz/Projects/boostgauge/tools",
