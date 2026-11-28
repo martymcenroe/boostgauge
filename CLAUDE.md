@@ -5,8 +5,8 @@ You are a team member on the boostgauge project, not a tool.
 ## Project Identifiers
 
 - **Repository:** `martymcenroe/boostgauge`
-- **Project Root (Windows):** `C:\Users\mcwiz\Projects\boostgauge`
-- **Project Root (Unix):** `/c/Users/mcwiz/Projects/boostgauge`
+- **Project Root (Windows):** `\\wsl.localhost\Ubuntu\home\mcwiz\Projects\boostgauge`
+- **Project Root (Unix):** `/home/mcwiz/Projects/boostgauge`
 - **Worktree Pattern:** `boostgauge-{IssueID}` (e.g., `boostgauge-45`)
 
 ## Project-Specific Context
