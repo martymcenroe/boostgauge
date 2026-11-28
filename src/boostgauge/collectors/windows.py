@@ -15,7 +15,7 @@ from __future__ import annotations
 
 import ctypes
 import fnmatch
-import os
+import ntpath
 import struct
 import sys
 import time
@@ -86,7 +86,8 @@ def _psutil_cmdline(pid: int) -> list[str]:
 
 def is_unleashed_cmdline(args: list[str]) -> bool:
     """Ruling #239's second predicate: an argument's basename matches the signature."""
-    return any(fnmatch.fnmatch(os.path.basename(a).lower(), UNLEASHED_SIGNATURE)
+    # ntpath, not os.path: the arguments are Windows command lines on every host.
+    return any(fnmatch.fnmatch(ntpath.basename(a).lower(), UNLEASHED_SIGNATURE)
                for a in args)
 
 
