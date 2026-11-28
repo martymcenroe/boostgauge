@@ -41,7 +41,7 @@ Settings that matter:
 
 ### 2.2 boostgauge ready
 ```bash
-cd /c/Users/mcwiz/Projects/boostgauge
+cd //wsl.localhost/Ubuntu/home/mcwiz/Projects/boostgauge
 git fetch origin
 poetry install
 poetry run python -c "import PIL, psutil, pystray, tkinter; print('deps OK')"
@@ -50,7 +50,7 @@ If `poetry install` complains about the lock file, stop and fix that first — i
 
 ### 2.3 AssemblyZero ready
 ```bash
-cd /c/Users/mcwiz/Projects/AssemblyZero
+cd //wsl.localhost/Ubuntu/home/mcwiz/Projects/AssemblyZero
 git fetch origin && git merge --ff-only origin/main
 git status --short   # expect clean
 ```
@@ -61,7 +61,7 @@ Confirm credential rotation shows all credentials available (the pipeline prints
 ### 2.5 Start the attempt branch
 ```bash
 N=1                                  # attempt number
-cd /c/Users/mcwiz/Projects/boostgauge
+cd //wsl.localhost/Ubuntu/home/mcwiz/Projects/boostgauge
 git checkout -b speedrun-attempt-${N} speedrun-spawn-v1
 sed -i "s/^version = \".*\"/version = \"0.1.$((N-1))\"/" pyproject.toml
 # Attempt 1: pyproject already carries 0.1.0, so the sed is a no-op — only
@@ -100,9 +100,9 @@ For each issue N:
 
 ### Step A — one command builds the feature
 ```bash
-cd /c/Users/mcwiz/Projects/AssemblyZero
+cd //wsl.localhost/Ubuntu/home/mcwiz/Projects/AssemblyZero
 PYTHONUNBUFFERED=1 poetry run python tools/orchestrate.py \
-    --issue N --repo /c/Users/mcwiz/Projects/boostgauge --no-gate-pr
+    --issue N --repo //wsl.localhost/Ubuntu/home/mcwiz/Projects/boostgauge --no-gate-pr
 ```
 This runs the whole pipeline: design → design review → design PR (merges itself) → spec → test-first implementation → tests must pass → implementation PR opens. Typical time: 5–10 minutes for logic features, longer for the gauge face.
 
@@ -110,7 +110,7 @@ Watch for: `[EDIT-SCRIPT] ... byte-identical` (good), `Results: N passed, 0 fail
 
 ### Step B — merge and pull (seconds)
 ```bash
-cd /c/Users/mcwiz/Projects/boostgauge
+cd //wsl.localhost/Ubuntu/home/mcwiz/Projects/boostgauge
 git branch --show-current        # MUST say speedrun-attempt-N — if not, STOP
 gh pr merge <PR-number> --squash --repo martymcenroe/boostgauge
 git pull
@@ -130,7 +130,7 @@ The pipeline halts with a `Resume:` hint. On camera: read the error, say what yo
 ## 5. Publish (after all six merge)
 
 ```bash
-cd /c/Users/mcwiz/Projects/boostgauge
+cd //wsl.localhost/Ubuntu/home/mcwiz/Projects/boostgauge
 git tag v0.1.$((N-1))
 git push origin v0.1.$((N-1))
 gh run watch --repo martymcenroe/boostgauge
