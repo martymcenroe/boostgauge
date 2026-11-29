@@ -5,7 +5,8 @@ description = "Real-time system monitor styled like a racing tachometer"
 authors = [
     {name = "Marty McEnroe",email = "opensource@martymcenroe.ai"}
 ]
-license = {text = "MIT"}
+license = "MIT"
+license-files = ["LICENSE"]
 readme = "README.md"
 requires-python = ">=3.10,<4"
 dependencies = [
